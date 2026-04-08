@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGI TECH BRO - 2D Animation Bundle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .pink-gradient {
+            background: linear-gradient(90deg, #ec4899, #8b5cf6);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .timer-box {
+            background: #ec4899;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <header class="p-4 flex justify-between items-center glass-card sticky top-0 z-50">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center font-bold text-white">DTB</div>
+            <h1 class="text-xl font-bold tracking-wider text-pink-400">DIGI TECH BRO</h1>
+        </div>
+        <div class="flex items-center gap-2 text-sm">
+            <span class="hidden md:inline">Offer Ends In:</span>
+            <div id="timer" class="timer-box">23:59:59</div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-6">
+        
+        <section class="text-center py-10">
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">
+                800+ 2D Animation <span class="text-pink-500">Funny Reels Bundle</span>
+            </h2>
+            <p class="text-gray-300 text-lg mb-8">Abhi download karein aur apna social media viral karein!</p>
+            
+            <div class="w-full aspect-video bg-gray-800 rounded-2xl mb-8 flex items-center justify-center border-2 border-dashed border-pink-500/50">
+                <img src="1775638469753.png">
+                </div>
+
+            <button onclick="payNow()" class="pink-gradient w-full md:w-auto px-12 py-4 rounded-full text-xl font-bold hover:scale-105 transition-transform shadow-lg shadow-pink-500/20">
+                BUY NOW - ₹59 ONLY
+            </button>
+        </section>
+
+        <section class="grid md:grid-cols-2 gap-6 my-12">
+            <div class="glass-card p-6 rounded-2xl">
+                <h3 class="text-pink-400 font-bold text-xl mb-4">Kya Milega Isme?</h3>
+                <ul class="space-y-3">
+                    <li>✅ 800+ Funny 2D Animation Reels</li>
+                    <li>✅ 4K Ultra HD Quality</li>
+                    <li>✅ No Watermark, No Logo</li>
+                    <li>✅ Ready to Upload</li>
+                </ul>
+            </div>
+            <div class="glass-card p-6 rounded-2xl">
+                <h3 class="text-pink-400 font-bold text-xl mb-4">Kyu Lena Chahiye?</h3>
+                <ul class="space-y-3">
+                    <li>🚀 Growth on Instagram & YouTube</li>
+                    <li>❌ No Copyright Issues</li>
+                    <li>💰 One Time Payment</li>
+                    <li>⚡ Instant Download Link</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="utr-section" class="glass-card p-8 rounded-2xl text-center border-2 border-pink-500/30">
+            <h3 class="text-2xl font-bold mb-4 text-blue-300">Payment Kar Diya?</h3>
+            <p class="mb-6 text-gray-400">Niche apna UTR Number (12 Digit) daalein download link ke liye.</p>
+            <input type="text" id="utr-input" placeholder="Enter UTR Number" class="w-full max-w-xs p-3 rounded-lg bg-gray-900 border border-gray-700 text-white mb-4 text-center">
+            <br>
+            <button onclick="verifyUTR()" class="bg-blue-600 px-8 py-3 rounded-lg font-bold hover:bg-blue-700">Verify Payment</button>
+            
+            <div id="loading" class="hidden mt-6">
+                <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-pink-500 mx-auto"></div>
+                <p class="mt-4 text-pink-400 font-medium">Verifying your payment... Please wait 3 minutes.</p>
+            </div>
+        </section>
+
+        <div class="text-center mt-10">
+            <button onclick="payNow()" class="pink-gradient px-12 py-4 rounded-full text-xl font-bold hover:scale-105 transition-transform">
+                BUY NOW AT ₹59
+            </button>
+        </div>
+
+    </main>
+
+    <footer class="mt-20 p-10 glass-card text-center">
+        <p class="text-gray-500 mb-4">© 2026 DIGI TECH BRO. All Rights Reserved.</p>
+        <a href="https://www.instagram.com/digi_tech_bro?igsh=MXA0NGUwZXoxdDJnaw==" target="_blank" class="inline-flex items-center gap-2 text-pink-400 hover:underline">
+            <span>Help chahiye? DM on Instagram</span>
+        </a>
+    </footer>
+
+    <script>
+        // 1. Timer Logic (24 Hours)
+        let time = 24 * 60 * 60;
+        const timerElement = document.getElementById('timer');
+        
+        setInterval(() => {
+            let hours = Math.floor(time / 3600);
+            let minutes = Math.floor((time % 3600) / 60);
+            let seconds = time % 60;
+            timerElement.innerHTML = `${hours}:${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            if (time > 0) time--;
+        }, 1000);
+
+        // 2. UPI Redirect Logic
+        function payNow() {
+            const upiId = "choudharyb@fam";
+            const amount = "59";
+            const name = "DIGI TECH BRO";
+            const upiUrl = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(name)}&am=${amount}&cu=INR`;
+            
+            window.location.href = upiUrl;
+        }
+
+        // 3. UTR Verification Logic
+        function verifyUTR() {
+            const utr = document.getElementById('utr-input').value;
+            if (utr.length < 10) {
+                alert("Please enter a valid UTR number!");
+                return;
+            }
+            
+            document.getElementById('loading').classList.remove('hidden');
+            
+            // Simulating 3-minute loading (for demo set to 5 seconds, change to 180000 for 3 min)
+            setTimeout(() => {
+                alert("Payment Verified! Directing to Download...");
+                document.getElementById('loading').innerHTML = "<p class='text-green-400 font-bold'>Payment Success! Your download will start now.</p>";
+                // Window.location.href = "your_download_link_here";
+            }, 5000); 
+        }
+    </script>
+</body>
+</html>
